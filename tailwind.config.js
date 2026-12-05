@@ -1,35 +1,31 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./app/**/*.{js,jsx,mdx}', './lib/**/*.{js,jsx}'],
   theme: {
     extend: {
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+      colors: {
+        ink: { 950: '#05060f', 900: '#080a16', 800: '#0d1020', 700: '#151a33' },
+        brand: { violet: '#8b5cf6', pink: '#ec4899', cyan: '#22d3ee' },
       },
-      container: {
-        center: true,
-        padding: {
-          DEFAULT: "1rem",
-          sm: "2rem",
-          lg: "3rem",
-          xl: "4rem",
-          "2xl": "4rem",
-          "3xl": "5rem",
-        },
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-sans)', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
-
-      extend: {
-        screens: {
-          "4k": "1980px",
-        },
+      keyframes: {
+        float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+        'fade-up': { from: { opacity: 0, transform: 'translateY(12px)' }, to: { opacity: 1, transform: 'none' } },
+        aurora: { '0%,100%': { transform: 'translate3d(0,0,0) scale(1)' }, '50%': { transform: 'translate3d(4%,3%,0) scale(1.08)' } },
+        caret: { '0%,49%': { opacity: 1 }, '50%,100%': { opacity: 0 } },
       },
+      animation: {
+        float: 'float 6s ease-in-out infinite',
+        'fade-up': 'fade-up .6s ease both',
+        aurora: 'aurora 18s ease-in-out infinite',
+        caret: 'caret 1s steps(1) infinite',
+      },
+      screens: { '4k': '1980px' },
     },
   },
   plugins: [],
-}
+};

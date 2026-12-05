@@ -1,44 +1,31 @@
-// @flow strict
+import { personalData } from '@/utils/data/personal-data';
+import BlogCard from '../components/homepage/blog/blog-card';
+import SectionTitle from '../components/ui/section-title';
 
-import { personalData } from "@/utils/data/personal-data";
-import BlogCard from "../components/homepage/blog/blog-card";
+export const metadata = { title: 'Articles' };
 
 async function getBlogs() {
-  const res = await fetch(`https://dev.to/api/articles?username=${personalData.devUsername}`)
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch data')
+  try {
+    const res = await fetch(`https://dev.to/api/articles?username=${personalData.devUsername}`, { next: { revalidate: 3600 } });
+    if (!res.ok) return [];
+    return (await res.json()).filter((b) => b?.cover_image);
+  } catch {
+    return [];
   }
+}
 
-  const data = await res.json();
-  return data;
-};
-
-async function page() {
+export default async function Page() {
   const blogs = await getBlogs();
-
   return (
-    <div className="py-8">
-      <div className="flex justify-center my-5 lg:py-8">
-        <div className="flex  items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-2xl rounded-md">
-            All Blogs
-          </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+    <section className="py-10">
+      <SectionTitle eyebrow="Writing" title="All" accent="articles" />
+      {blogs.length === 0 ? (
+        <p className="text-slate-400">Articles are unavailable right now. Please check back soon.</p>
+      ) : (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {blogs.map((blog) => <BlogCard blog={blog} key={blog.id} />)}
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 lg:gap-8 xl:gap-10">
-        {
-          blogs.map((blog, i) => (
-            blog?.cover_image &&
-            <BlogCard blog={blog} key={i} />
-          ))
-        }
-      </div>
-    </div>
+      )}
+    </section>
   );
-};
-
-export default page;
+}

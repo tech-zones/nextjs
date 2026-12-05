@@ -1,61 +1,23 @@
-// @flow strict
 import { timeConverter } from '@/utils/time-converter';
 import Image from 'next/image';
 import Link from 'next/link';
 import { BsHeartFill } from 'react-icons/bs';
-import { FaCommentAlt } from 'react-icons/fa';
 
-function BlogCard({ blog }) {
-
+export default function BlogCard({ blog }) {
   return (
-    <div className="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group"
-    >
-      <div className="h-44 lg:h-52 w-auto cursor-pointer overflow-hidden rounded-t-lg">
-        <Image
-          src={blog?.cover_image}
-          height={1080}
-          width={1920}
-          alt=""
-          className='h-full w-full group-hover:scale-110 transition-all duration-300'
-        />
+    <Link href={blog.url} target="_blank" rel="noopener noreferrer" className="glass glass-hover group flex h-full flex-col overflow-hidden">
+      <div className="relative aspect-[16/9] overflow-hidden">
+        <Image src={blog.cover_image} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-105" />
       </div>
-      <div className="p-2 sm:p-3 flex flex-col">
-        <div className="flex justify-between items-center text-[#E126FA] text-sm">
-          <p>{timeConverter(blog.published_at)}</p>
-          <div className="flex items-center gap-3">
-            <p className="flex items-center gap-1">
-              <BsHeartFill />
-              <span>{blog.public_reactions_count}</span>
-            </p>
-            {blog.comments_count > 0 &&
-              <p className="flex items-center gap-1">
-                <FaCommentAlt />
-                <span>{blog.comments_count}</span>
-              </p>
-            }
-          </div>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
+          <span>{timeConverter(blog.published_at)}</span>
+          <span className="flex items-center gap-1.5 text-fuchsia-300"><BsHeartFill size={11} />{blog.public_reactions_count}</span>
         </div>
-        <Link target='_blank' href={blog.url}>
-          <p className='my-2 lg:my-3 cursor-pointer text-lg text-white sm:text-xl font-medium hover:text-violet-500'>
-            {blog.title}
-          </p>
-        </Link>
-        <p className='mb-2 text-sm text-[#E126FA]'>
-          {`${blog.reading_time_minutes} Min Read`}
-        </p>
-        <p className='text-sm lg:text-base text-[#d3d8e8] pb-3 lg:pb-6 line-clamp-3'>
-          {blog.description}
-        </p>
-        {/* <div className="">
-          <Link target='_blank' href={blog.url}>
-            <button className='bg-violet-500 text-white px-3 py-1.5 rounded-full text-xs'>
-              Read More
-            </button>
-          </Link>
-        </div> */}
+        <h3 className="font-display text-lg font-semibold leading-snug text-white transition group-hover:text-violet-300">{blog.title}</h3>
+        <p className="mt-2 line-clamp-3 flex-1 text-sm text-slate-400">{blog.description}</p>
+        <p className="mt-4 font-mono text-xs text-cyan-300/90">{blog.reading_time_minutes} min read</p>
       </div>
-    </div>
+    </Link>
   );
-};
-
-export default BlogCard;
+}

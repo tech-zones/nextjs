@@ -31,6 +31,15 @@ export const skillsData = [
   'Strapi'
 ]
 
+export const skillGroups = [
+  { title: 'AI & ML', skills: ['Python', 'Tensorflow'] },
+  { title: 'Frontend', skills: ['Javascript', 'Typescript', 'React', 'Vue', 'Next JS', 'Tailwind', 'HTML', 'CSS', 'Bootstrap', 'MaterialUI'] },
+  { title: 'Backend', skills: ['Node JS', 'Java', 'PHP', 'Strapi', 'Nginx'] },
+  { title: 'Mobile', skills: ['Flutter', 'Swift', 'Kotlin', 'Ionic'] },
+  { title: 'Data', skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase'] },
+  { title: 'Cloud & Tools', skills: ['AWS', 'GCP', 'Docker', 'Git', 'Figma'] },
+]
+
 // Choose your skills from below. Make sure it's in the same format and spelled correctly.
 // Couldn't find the required skills? Raise an issue on github at https://github.com/hhhrrrttt222111/developer-portfolio/issues/new
 

@@ -1,0 +1,20 @@
+export const personalData = {
+  name: "Ayas Hussein",
+  profile: '/profile.png',
+  designation: "AI & Software Engineering Lead",
+  description: "My name is Ayas H.. Tech is a field in which I like to grow everyday",
+  email: 'ayas@techaisys.com',
+  phone: '+971502508830',
+  phone2: '+9647808135208',
+  address: 'UAE & Iraq ',
+  github: 'https://github.com/tech-zones',
+  facebook: '',
+  linkedIn: 'https://www.linkedin.com/in/ayas-hussein-407857127',
+  instagram:"https://www.instagram.com/eyas.h_abd/",
+  devio:"https://dev.to/ayas_tech_2b0560ee159e661",
+  twitter: '',
+  stackOverflow: '',
+  leetcode: "",
+  devUsername: "ayas_tech_2b0560ee159e661",
+  resume: ""
+}

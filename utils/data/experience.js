@@ -33,11 +33,11 @@ export const experiences = [
     id: 6,
     title: "IT Executive & Developer",
     company: "IBEX Solution LTD",
-    duration: "(Sep Feb 2017 - Aug 2019)"
+    duration: "(Feb 2017 - Aug 2019)"
   },
   {
     id: 7,
-    title: "IT & Developer Enginser",
+    title: "IT & Developer Engineer",
     company: "Huawei LTD",
     duration: "(June 2016 - Jan 2017)"
   },

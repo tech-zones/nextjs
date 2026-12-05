@@ -1,23 +1,20 @@
-// @flow strict
 import Link from 'next/link';
-import { CgGitFork } from "react-icons/cg";
-import { IoStar } from "react-icons/io5";
+import { FaGithub } from 'react-icons/fa';
+import { BiLogoLinkedin } from 'react-icons/bi';
+import { personalData } from '@/utils/data/personal-data';
 
-function Footer() {
+export default function Footer() {
   return (
-    <div className="relative border-t bg-[#0d1224] border-[#353951] text-white">
-      <div className="mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] py-6 lg:py-10">
-        <div className="flex justify-center -z-40">
-          <div className="absolute top-0 h-[1px] w-1/2  bg-gradient-to-r from-transparent via-violet-500 to-transparent"></div>
-        </div>
-        <div className="flex flex-col md:flex-row items-center justify-between">
-          <p className="text-sm">
-            © Ayas H. {new Date().getFullYear()}
-          </p>
+    <footer className="relative mt-24 border-t border-white/10">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:px-8">
+        <p>© {new Date().getFullYear()} {personalData.name}. All rights reserved.</p>
+        <div className="flex items-center gap-5">
+          <Link href="/llms.txt" className="hover:text-white">llms.txt</Link>
+          <Link href="/#ai" className="font-mono text-xs hover:text-white">MCP</Link>
+          <Link href={personalData.github} target="_blank" aria-label="GitHub" className="hover:text-white"><FaGithub size={18} /></Link>
+          <Link href={personalData.linkedIn} target="_blank" aria-label="LinkedIn" className="hover:text-white"><BiLogoLinkedin size={20} /></Link>
         </div>
       </div>
-    </div >
+    </footer>
   );
-};
-
-export default Footer;
+}

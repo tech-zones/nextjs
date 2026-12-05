@@ -1,74 +1,33 @@
-// @flow strict
+import { skillsImage } from '@/utils/skill-image';
+import { skillGroups } from '@/utils/data/skills';
+import Image from 'next/image';
+import Reveal from '../../ui/reveal';
+import SectionTitle from '../../ui/section-title';
 
-import { skillsData } from "@/utils/data/skills";
-import { skillsImage } from "@/utils/skill-image";
-import Image from "next/image";
-import Marquee from "react-fast-marquee";
-
-function Skills() {
+export default function Skills() {
   return (
-    <div id="skills" className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]">
-      <div className="w-[100px] h-[100px] bg-violet-100 rounded-full absolute top-6 left-[42%] translate-x-1/2 filter blur-3xl  opacity-20"></div>
-
-      <div className="flex justify-center -translate-y-[1px]">
-        <div className="w-3/4">
-          <div className="h-[1px] bg-gradient-to-r from-transparent via-violet-500 to-transparent  w-full" />
-        </div>
-      </div>
-
-      <div className="top-10">
-        <div className="w-[80px] h-[80px] bg-violet-100 rounded-full absolute -top-3 left-0 translate-x-1/2 filter blur-3xl  opacity-30"></div>
-        <div className="flex items-center justify-start relative">
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md" style={{fontSize:"2.50rem"}}>
-            Skills
-          </span>
-          <span className="w-full h-[2px] bg-[#1a1443]"></span>
-        </div>
-      </div>
-
-      <div className="w-full my-12">
-        <Marquee
-          gradient={false}
-          speed={80}
-          pauseOnHover={true}
-          pauseOnClick={true}
-          delay={0}
-          play={true}
-          direction="left"
-        >
-          {skillsData.map((skill, id) => (
-            <div className="w-36 min-w-fit h-fit flex flex-col items-center justify-center transition-all duration-500 m-3 sm:m-5 rounded-lg group relative hover:scale-[1.15] cursor-pointer"
-              key={id}>
-              <div className="h-full w-full rounded-lg border border-[#1f223c] bg-[#11152c] shadow-none shadow-gray-50 group-hover:border-violet-500 transition-all duration-500">
-                <div className="flex -translate-y-[1px] justify-center">
-                  <div className="w-3/4">
-                    <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
-                  </div>
-                </div>
-                <div className="flex flex-col items-center justify-center gap-3 p-6">
-                  <div className="h-8 sm:h-10">
-                    {skillsImage(skill) && (
-                    <Image
-                      // src={skillsImage(skill)?.src}
-                       src={skillsImage(skill)}
-                      alt={skill}
-                      width={40}
-                      height={40}
-                      className="h-full w-auto rounded-lg"
-                    />
-                    )}
-                  </div>
-                  <p className="text-white text-sm sm:text-lg">
-                    {skill}
-                  </p>
-                </div>
-              </div>
+    <section id="skills" className="my-24 lg:my-32">
+      <SectionTitle eyebrow="Toolbox" title="Technologies I" accent="work with" />
+      <div className="grid gap-4 md:grid-cols-2">
+        {skillGroups.map((g, i) => (
+          <Reveal key={g.title} delay={(i % 2) * 70}>
+            <div className="glass h-full p-6">
+              <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-cyan-300/90">{g.title}</h3>
+              <ul className="flex flex-wrap gap-2.5">
+                {g.skills.map((s) => {
+                  const icon = skillsImage(s);
+                  return (
+                    <li key={s} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-200 transition hover:border-violet-400/40">
+                      {icon && <Image src={icon} alt="" width={18} height={18} className="h-[18px] w-[18px]" />}
+                      {s}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-          ))}
-        </Marquee>
+          </Reveal>
+        ))}
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Skills;
+}

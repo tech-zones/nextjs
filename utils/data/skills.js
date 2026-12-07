@@ -36,15 +36,14 @@ export const aiGroups = [
     title: 'AI & LLMs',
     skills: [
       'Python', 'PyTorch', 'TensorFlow', 'Hugging Face', 'OpenAI API', 'Claude API', 'Gemini API',
-      'LangChain', 'LangGraph', 'LlamaIndex', 'Prompt Engineering', 'Tool / Function Calling',
-      'Structured Outputs', 'Fine-tuning', 'Multi-agent Systems', 'MCP', 'A2A Protocol',
+      'LangChain', 'LangGraph', 'Prompt Engineering','Fine-tuning', 'Multi-agent Systems', 'MCP',
     ],
   },
   {
     title: 'RAG & Vector DBs',
     skills: [
-      'RAG', 'Embeddings', 'Chunking Strategies', 'Hybrid Search', 'Reranking', 'Chroma', 'FAISS',
-      'pgvector', 'Qdrant', 'Pinecone', 'Milvus', 'Elasticsearch',
+      'RAG', 'Embeddings', 'Hybrid Search', 'Chroma', 'FAISS',
+      'pgvector', 'Qdrant', 'Pinecone', 'Elasticsearch',
     ],
   },
   {

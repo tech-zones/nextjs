@@ -1,5 +1,5 @@
 export const personalData = {
-  name: "Ayas Hussein",
+  name: "Ayas H. Abd",
   profile: '/profile.png',
   designation: "AI & Software Engineering Lead",
   description: "My name is Ayas H.. Tech is a field in which I like to grow everyday",

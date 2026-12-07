@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SUGGESTIONS } from '@/lib/suggestions';
-import { IoClose, IoSend, IoSparkles } from 'react-icons/io5';
+import { IoClose, IoSend, IoSparkles, IoChatbubbleEllipses } from 'react-icons/io5';
 
 
 const SOURCE_BADGES = {
@@ -191,7 +191,7 @@ export default function Assistant() {
           aria-label="Open AI assistant"
           className="fixed bottom-5 right-5 z-50 grid h-14 w-14 animate-float place-items-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-xl shadow-violet-500/40 transition hover:scale-105"
         >
-          <IoSparkles size={22} />
+          <IoChatbubbleEllipses size={22} />
         </button>
       )}
 

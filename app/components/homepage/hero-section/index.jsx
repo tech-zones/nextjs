@@ -27,16 +27,6 @@ export default function HeroSection() {
   return (
     <section className="relative grid items-center gap-12 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-20">
       <div>
-        <Reveal>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs text-emerald-200">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            Open to AI agent &amp; MCP projects
-          </div>
-        </Reveal>
-
         <Reveal delay={80}>
           <div className="mb-6 flex items-center gap-4">
             <Image src="/k.png" alt={personalData.name} width={72} height={72} priority className="rounded-full ring-2 ring-violet-400/50 ring-offset-4 ring-offset-[#070914]" />

@@ -1,6 +1,17 @@
 import { tools } from '@/lib/portfolio';
+import { agents } from '@/utils/data/agents';
 import { aiServices } from '@/utils/data/ai-services';
-import { IoChatbubblesOutline, IoExtensionPuzzleOutline, IoHardwareChipOutline, IoLibraryOutline } from 'react-icons/io5';
+import {
+  IoBarChartOutline,
+  IoChatbubblesOutline,
+  IoCheckboxOutline,
+  IoExtensionPuzzleOutline,
+  IoHardwareChipOutline,
+  IoLibraryOutline,
+  IoMailOutline,
+  IoSchoolOutline,
+  IoWarningOutline,
+} from 'react-icons/io5';
 import Reveal from '../../ui/reveal';
 import SectionTitle from '../../ui/section-title';
 import McpCard from './mcp-card';
@@ -10,6 +21,14 @@ const icons = {
   rag: IoLibraryOutline,
   mcp: IoExtensionPuzzleOutline,
   apps: IoChatbubblesOutline,
+};
+
+const agentIcons = {
+  mail: IoMailOutline,
+  chart: IoBarChartOutline,
+  tasks: IoCheckboxOutline,
+  incident: IoWarningOutline,
+  school: IoSchoolOutline,
 };
 
 export default function AiSection() {
@@ -35,6 +54,30 @@ export default function AiSection() {
                 <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.description}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {s.tags.map((t) => <span key={t} className="chip">{t}</span>)}
+                </div>
+              </article>
+            </Reveal>
+          );
+        })}
+      </div>
+
+      <Reveal className="mb-5 mt-16">
+        <p className="eyebrow mb-2">Agent catalog</p>
+        <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">Agents I build</h3>
+      </Reveal>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {agents.map((a, i) => {
+          const Icon = agentIcons[a.icon] || IoHardwareChipOutline;
+          return (
+            <Reveal key={a.id} delay={(i % 3) * 70}>
+              <article className="glass glass-hover h-full p-6">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-fuchsia-500/15 text-fuchsia-300">
+                  <Icon size={22} />
+                </span>
+                <h4 className="font-display text-lg font-semibold text-white">{a.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">{a.description}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {a.tags.map((t) => <span key={t} className="chip">{t}</span>)}
                 </div>
               </article>
             </Reveal>

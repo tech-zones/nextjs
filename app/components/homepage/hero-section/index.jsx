@@ -101,9 +101,10 @@ export default function HeroSection() {
             </p>
             <p className="text-slate-300"><span className="text-emerald-400">agent</span> › Found {aiProjects.length} projects:</p>
             <ul className="space-y-1.5 pl-4 text-slate-400">
-              {aiProjects.map((p) => (
+              {aiProjects.slice(0, 4).map((p) => (
                 <li key={p.id} className="flex gap-2"><span className="text-violet-400">▸</span>{p.name}</li>
               ))}
+              {aiProjects.length > 4 && <li className="pl-5 text-slate-500">+ {aiProjects.length - 4} more</li>}
             </ul>
             <p className="flex items-center text-slate-500">
               <span className="mr-2 text-fuchsia-400">visitor</span>›<span className="ml-2 inline-block h-4 w-2 animate-caret bg-slate-300" />

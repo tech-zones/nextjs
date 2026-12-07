@@ -21,6 +21,14 @@ const MAX_MESSAGES = 12;
 const MAX_CHARS = 1000;
 const MAX_TOOL_ROUNDS = 4;
 const encoder = new TextEncoder();
+
+// Short "thinking" pause so answers don't pop in instantly. Random between MIN and MAX ms (default 2-3 s).
+const MIN_DELAY = Number.parseInt(process.env.CHAT_MIN_DELAY_MS ?? '2000', 10);
+const MAX_DELAY = Math.max(MIN_DELAY, Number.parseInt(process.env.CHAT_MAX_DELAY_MS ?? '3000', 10));
+const makePacer = () => {
+  const target = Date.now() + MIN_DELAY + Math.random() * (MAX_DELAY - MIN_DELAY);
+  return () => new Promise((resolve) => setTimeout(resolve, Math.max(0, target - Date.now())));
+};
 const HEADERS = { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store' };
 const instantSet = new Set(SUGGESTIONS.map(normalize));
 
@@ -91,6 +99,7 @@ export async function POST(request) {
     return Response.json({ error: 'Send at least one user message.' }, { status: 400 });
   }
 
+  const pace = makePacer(); // starts the clock; real model latency counts toward the pause
   const question = messages.at(-1).content;
   const single = messages.length === 1;
   const live = Boolean(provider());
@@ -98,19 +107,24 @@ export async function POST(request) {
   const meta = (source, extra = {}) => ({
     t: 'meta', source, live, limit: quota.limit, remaining: live ? quota.remaining : 0, ...extra,
   });
-  const preview = (source, notice) => {
+  const preview = async (source, notice) => {
     const { text, used } = demoAnswer(question, { footer: false });
+    await pace();
     return lines([meta(source, notice ? { notice } : {}), ...used.map((name) => ({ t: 'tool', name })), { t: 'text', v: text }, { t: 'done' }]);
   };
 
   // 1) Pre-written answers for the suggestion chips: free, instant, no quota.
   if (single && instantSet.has(normalize(question))) {
+    await pace();
     return lines([meta('instant'), { t: 'text', v: instantAnswer(question).text }, { t: 'done' }]);
   }
   // 2) Previously answered by the live AI: free, no quota.
   if (single) {
     const hit = getCached(question);
-    if (hit) return lines([meta('cached'), { t: 'text', v: hit }, { t: 'done' }]);
+    if (hit) {
+      await pace();
+      return lines([meta('cached'), { t: 'text', v: hit }, { t: 'done' }]);
+    }
   }
   // 3) No AI provider configured.
   if (!live) return preview('preview');
@@ -136,6 +150,7 @@ export async function POST(request) {
     if (!upstream) return preview('preview', 'The live AI is busy right now, so here is an instant answer instead.');
   }
 
+  await pace();
   const setCookie = charge(quota);
   let answer = '';
   const stream = new ReadableStream({

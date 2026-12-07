@@ -29,9 +29,16 @@ export const projectsData = [
     {
         id: 4,
         category: 'platform',
-        name: 'SK Platform',
-        description: 'A platform designed to streamline Food services and other customer services',
+        name: 'Orderi',
+        description: 'A multi-vendor restaurant ordering platform like Uber Eats, connecting restaurants, customers and delivery in one place',
         tools: ['JS', 'Tailwind CSS', "Flutter", "PHP", "Node JS", "MySQL", "AWS S3", "GCP - Firebase", "Swift", "Kotlin","PHP"],
+    },
+    {
+        id: 12,
+        category: 'platform',
+        name: 'CueTube',
+        description: 'A broadcast streaming platform for hosting and watching live video in real time',
+        tools: ['Next JS', 'LiveKit'],
     },
     {
         id: 5,

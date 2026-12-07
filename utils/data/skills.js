@@ -28,17 +28,43 @@ export const skillsData = [
   'Firebase',
   'MaterialUI',
   'Nginx',
-  'Strapi'
 ]
 
-export const skillGroups = [
-  { title: 'AI & ML', skills: ['Python', 'Tensorflow'] },
+// The "AI stack" is shown first on the homepage; the rest follow under "Engineering".
+export const aiGroups = [
+  {
+    title: 'AI & LLMs',
+    skills: [
+      'Python', 'PyTorch', 'TensorFlow', 'Hugging Face', 'OpenAI API', 'Claude API', 'Gemini API',
+      'LangChain', 'LangGraph', 'LlamaIndex', 'Prompt Engineering', 'Tool / Function Calling',
+      'Structured Outputs', 'Fine-tuning', 'Multi-agent Systems', 'MCP', 'A2A Protocol',
+    ],
+  },
+  {
+    title: 'RAG & Vector DBs',
+    skills: [
+      'RAG', 'Embeddings', 'Chunking Strategies', 'Hybrid Search', 'Reranking', 'Chroma', 'FAISS',
+      'pgvector', 'Qdrant', 'Pinecone', 'Milvus', 'Elasticsearch',
+    ],
+  },
+  {
+    title: 'AI Infrastructure',
+    skills: [
+      'vLLM', 'Ollama', 'llama.cpp', 'Quantization', 'Self-hosted LLMs', 'FastAPI',
+      'Docker', 'Kubernetes', 'NVIDIA CUDA', 'Observability', 'OpenTelemetry', 'Redis', 'CI/CD', 'Linux', 'Evals & Guardrails',
+    ],
+  },
+];
+
+export const engineeringGroups = [
   { title: 'Frontend', skills: ['Javascript', 'Typescript', 'React', 'Vue', 'Next JS', 'Tailwind', 'HTML', 'CSS', 'Bootstrap', 'MaterialUI'] },
-  { title: 'Backend', skills: ['Node JS', 'Java', 'PHP', 'Strapi', 'Nginx'] },
+  { title: 'Backend', skills: ['GO','python', 'Node JS', 'Java', 'PHP'] },
   { title: 'Mobile', skills: ['Flutter', 'Swift', 'Kotlin', 'Ionic'] },
-  { title: 'Data', skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase'] },
+  { title: 'Data', skills: ['PostgreSQL', 'MySQL','Oracle','MongoDB', 'Firebase'] },
   { title: 'Cloud & Tools', skills: ['AWS', 'GCP', 'Docker', 'Git', 'Figma'] },
-]
+];
+
+export const skillGroups = [...aiGroups, ...engineeringGroups];
 
 // Choose your skills from below. Make sure it's in the same format and spelled correctly.
 // Couldn't find the required skills? Raise an issue on github at https://github.com/hhhrrrttt222111/developer-portfolio/issues/new

@@ -12,6 +12,9 @@ npm run dev
 
 The chat picks a provider automatically: `OPENROUTER_API_KEY` (free models) → `ANTHROPIC_API_KEY` (Claude) → preview mode (answers from your data, no model).
 
+### Knowledge base (answers without the LLM)
+Edit `utils/data/knowledge-base.js`: greetings, thanks, contact, pricing, location, MCP/RAG explainers and more. Each entry has example `patterns`, optional `keywords` and an `answer` (placeholders like `{{email}}` are filled from your data files). Matching tolerates plurals, tenses and a few filler words, and only answers when confident, so specific questions ("banking projects?") still go to the LLM. The admin page shows how many answers came from the LLM vs. the knowledge base, chips and cache.
+
 ### How the demo limits work
 1. Suggestion chips → pre-written **Instant answers** (no model call, no quota).
 2. A repeated question → **Cached AI answer** (free).

@@ -1,3 +1,5 @@
+import { countAnswer, currentMode, isLive, provider, recordLive } from '@/lib/ai-mode';
+import { matchKnowledge } from '@/lib/kb';
 import { SUGGESTIONS } from '@/lib/suggestions';
 import { getCached, normalize, setCached } from '@/lib/cache';
 import { openStream, readText } from '@/lib/openrouter';
@@ -31,9 +33,6 @@ const makePacer = () => {
 };
 const HEADERS = { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store' };
 const instantSet = new Set(SUGGESTIONS.map(normalize));
-
-const provider = () =>
-  process.env.OPENROUTER_API_KEY ? 'openrouter' : process.env.ANTHROPIC_API_KEY ? 'anthropic' : null;
 
 const lines = (events, headers = {}) =>
   new Response(events.map((e) => JSON.stringify(e) + '\n').join(''), { headers: { ...HEADERS, ...headers } });
@@ -81,7 +80,7 @@ async function runClaudeAgent(messages, send, signal) {
 // GET: lets the UI show "2 of 3 live questions left".
 export function GET(request) {
   const q = checkQuota(request);
-  return Response.json({ live: Boolean(provider()), limit: q.limit, remaining: q.remaining }, { headers: { 'Cache-Control': 'no-store' } });
+  return Response.json({ live: isLive(), mode: currentMode(), limit: q.limit, remaining: isLive() ? q.remaining : 0, showModel: process.env.CHAT_SHOW_MODEL === 'on' }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 export async function POST(request) {
@@ -102,26 +101,36 @@ export async function POST(request) {
   const pace = makePacer(); // starts the clock; real model latency counts toward the pause
   const question = messages.at(-1).content;
   const single = messages.length === 1;
-  const live = Boolean(provider());
+  const live = isLive();
   const quota = checkQuota(request);
   const meta = (source, extra = {}) => ({
     t: 'meta', source, live, limit: quota.limit, remaining: live ? quota.remaining : 0, ...extra,
   });
   const preview = async (source, notice) => {
     const { text, used } = demoAnswer(question, { footer: false });
+    countAnswer('preview');
     await pace();
     return lines([meta(source, notice ? { notice } : {}), ...used.map((name) => ({ t: 'tool', name })), { t: 'text', v: text }, { t: 'done' }]);
   };
 
   // 1) Pre-written answers for the suggestion chips: free, instant, no quota.
   if (single && instantSet.has(normalize(question))) {
+    countAnswer('chip');
     await pace();
     return lines([meta('instant'), { t: 'text', v: instantAnswer(question).text }, { t: 'done' }]);
+  }
+  // 1b) Knowledge base (greetings and main points): free, instant, no quota, no LLM.
+  const kb = matchKnowledge(question);
+  if (kb) {
+    countAnswer('kb');
+    await pace();
+    return lines([meta('instant', { kb: kb.id }), { t: 'text', v: kb.answer }, { t: 'done' }]);
   }
   // 2) Previously answered by the live AI: free, no quota.
   if (single) {
     const hit = getCached(question);
     if (hit) {
+      countAnswer('cached');
       await pace();
       return lines([meta('cached'), { t: 'text', v: hit }, { t: 'done' }]);
     }
@@ -140,9 +149,9 @@ export async function POST(request) {
   // 5) Live AI.
   let upstream = null;
   if (provider() === 'openrouter') {
-    const history = messages.slice(-6);
+    const history = messages.slice(-4); // last two exchanges are enough context and keep input tokens low
     try {
-      upstream = await openStream([{ role: 'system', content: buildInlinePrompt() }, ...history], request.signal);
+      upstream = await openStream([{ role: 'system', content: buildInlinePrompt(messages.filter((m) => m.role === 'user').slice(-2).map((m) => m.content).join(' ')) }, ...history], request.signal);
     } catch {
       return new Response(null, { status: 499 });
     }
@@ -151,6 +160,7 @@ export async function POST(request) {
   }
 
   await pace();
+  countAnswer('live');
   const setCookie = charge(quota);
   let answer = '';
   const stream = new ReadableStream({
@@ -161,9 +171,22 @@ export async function POST(request) {
       };
       send(meta('live', { remaining: quota.remaining - 1 }));
       try {
-        if (upstream) for await (const text of readText(upstream.body)) send({ t: 'text', v: text });
-        else await runClaudeAgent(messages, send, request.signal);
-        if (single) setCached(question, answer);
+        if (upstream) {
+          const hooks = {
+            onModel: (model) => {
+              recordLive({ model });
+              send({ t: 'model', v: model });
+            },
+            onUsage: (u) => recordLive({ promptTokens: u.prompt_tokens, completionTokens: u.completion_tokens }),
+          };
+          for await (const text of readText(upstream.body, hooks)) send({ t: 'text', v: text });
+        }
+        else {
+          recordLive({ model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5' });
+          await runClaudeAgent(messages, send, request.signal);
+        }
+        if (!answer.trim()) send({ t: 'error', v: 'The AI returned an empty answer. Please try again.' });
+        else if (single) setCached(question, answer);
       } catch (err) {
         if (!request.signal.aborted) {
           console.error('[chat]', err);

@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SUGGESTIONS } from '@/lib/suggestions';
-import { IoClose, IoSend, IoSparkles, IoChatbubbleEllipses } from 'react-icons/io5';
+import { IoClose, IoSend, IoSparkles } from 'react-icons/io5';
 
 
 const SOURCE_BADGES = {
@@ -34,7 +34,7 @@ function Inline({ text }) {
   });
 }
 
-function Message({ m }) {
+function Message({ m, showModel }) {
   if (m.role === 'user') {
     return (
       <div className="flex justify-end">
@@ -47,8 +47,9 @@ function Message({ m }) {
   return (
     <div className="flex flex-col items-start gap-2">
       {m.source && SOURCE_BADGES[m.source] && (
-        <span className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${SOURCE_BADGES[m.source][1]}`}>
+        <span className={`max-w-full truncate rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${SOURCE_BADGES[m.source][1]}`}>
           {SOURCE_BADGES[m.source][0]}
+          {showModel && m.model && <span className="normal-case tracking-normal"> · {m.model}</span>}
         </span>
       )}
       {m.tools?.length > 0 && (
@@ -136,10 +137,11 @@ export default function Assistant() {
           if (!line.trim()) continue;
           const ev = JSON.parse(line);
           if (ev.t === 'text') patch((m) => ({ ...m, content: m.content + ev.v }));
+          else if (ev.t === 'model') patch((m) => ({ ...m, model: ev.v }));
           else if (ev.t === 'tool') patch((m) => ({ ...m, tools: [...m.tools, ev.name] }));
           else if (ev.t === 'meta') {
             patch((m) => ({ ...m, source: ev.source, notice: ev.notice }));
-            setQuota({ live: ev.live, limit: ev.limit, remaining: ev.remaining });
+            setQuota((prev) => ({ ...prev, live: ev.live, limit: ev.limit, remaining: ev.remaining }));
           }
           else if (ev.t === 'error') patch((m) => ({ ...m, error: ev.v }));
         }
@@ -191,7 +193,7 @@ export default function Assistant() {
           aria-label="Open AI assistant"
           className="fixed bottom-5 right-5 z-50 grid h-14 w-14 animate-float place-items-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-xl shadow-violet-500/40 transition hover:scale-105"
         >
-          <IoChatbubbleEllipses size={22} />
+          <IoSparkles size={22} />
         </button>
       )}
 
@@ -223,7 +225,7 @@ export default function Assistant() {
                 </div>
               </div>
             )}
-            {messages.map((m, i) => <Message key={i} m={m} />)}
+            {messages.map((m, i) => <Message key={i} m={m} showModel={quota?.showModel} />)}
           </div>
 
           <form

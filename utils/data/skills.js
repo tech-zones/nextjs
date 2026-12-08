@@ -28,6 +28,7 @@ export const skillsData = [
   'Firebase',
   'MaterialUI',
   'Nginx',
+  'Strapi'
 ]
 
 // The "AI stack" is shown first on the homepage; the rest follow under "Engineering".
@@ -36,30 +37,32 @@ export const aiGroups = [
     title: 'AI & LLMs',
     skills: [
       'Python', 'PyTorch', 'TensorFlow', 'Hugging Face', 'OpenAI API', 'Claude API', 'Gemini API',
-      'LangChain', 'LangGraph', 'Prompt Engineering','Fine-tuning', 'Multi-agent Systems', 'MCP',
+      'LangChain', 'LangGraph', 'LlamaIndex', 'Prompt Engineering', 'Tool / Function Calling',
+      'Structured Outputs', 'Fine-tuning (LoRA)', 'Multi-agent Systems', 'MCP', 'A2A Protocol',
     ],
   },
   {
     title: 'RAG & Vector DBs',
     skills: [
-      'RAG', 'Embeddings', 'Hybrid Search', 'Chroma', 'FAISS',
-      'pgvector', 'Qdrant', 'Pinecone', 'Elasticsearch',
+      'RAG', 'Embeddings', 'Chunking Strategies', 'Hybrid Search', 'Reranking', 'Chroma', 'FAISS',
+      'pgvector', 'Qdrant', 'Pinecone', 'Weaviate', 'Milvus', 'Elasticsearch',
     ],
   },
   {
     title: 'AI Infrastructure',
     skills: [
-      'vLLM', 'Ollama', 'llama.cpp', 'Quantization', 'Self-hosted LLMs', 'FastAPI',
-      'Docker', 'Kubernetes', 'NVIDIA CUDA', 'Observability', 'OpenTelemetry', 'Redis', 'CI/CD', 'Linux', 'Evals & Guardrails',
+      'Ollama', 'vLLM', 'llama.cpp', 'GGUF Quantization', 'LLM Pruning', 'Self-hosted LLMs', 'FastAPI',
+      'Docker', 'Kubernetes', 'NVIDIA CUDA', 'OpenRouter', 'Observability', 'Langfuse', 'Prometheus',
+      'Grafana', 'OpenTelemetry', 'Redis', 'CI/CD', 'Linux', 'Evals & Guardrails',
     ],
   },
 ];
 
 export const engineeringGroups = [
   { title: 'Frontend', skills: ['Javascript', 'Typescript', 'React', 'Vue', 'Next JS', 'Tailwind', 'HTML', 'CSS', 'Bootstrap', 'MaterialUI'] },
-  { title: 'Backend', skills: ['GO','python', 'Node JS', 'Java', 'PHP'] },
+  { title: 'Backend', skills: ['Node JS', 'Java', 'PHP', 'Strapi', 'Nginx'] },
   { title: 'Mobile', skills: ['Flutter', 'Swift', 'Kotlin', 'Ionic'] },
-  { title: 'Data', skills: ['PostgreSQL', 'MySQL','Oracle','MongoDB', 'Firebase'] },
+  { title: 'Data', skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase'] },
   { title: 'Cloud & Tools', skills: ['AWS', 'GCP', 'Docker', 'Git', 'Figma'] },
 ];
 

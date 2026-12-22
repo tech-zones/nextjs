@@ -1,0 +1,1 @@
+module.exports = new Proxy({}, { get: () => `@font-face{font-family:'Mock';font-style:normal;font-weight:400;src:url(https://fonts.gstatic.com/s/mock/v1/mock.woff2) format('woff2');unicode-range:U+0000-00FF;}` });

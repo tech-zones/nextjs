@@ -9,7 +9,7 @@ const SOURCE_BADGES = {
   instant: ['Instant answer', 'border-cyan-400/25 bg-cyan-400/5 text-cyan-200'],
   cached: ['Cached AI answer', 'border-sky-400/25 bg-sky-400/5 text-sky-200'],
   live: ['Live AI', 'border-fuchsia-400/30 bg-fuchsia-400/10 text-fuchsia-200'],
-  preview: ['Preview answer', 'border-white/15 bg-white/5 text-slate-300'],
+  preview: ['Instant answer', 'border-white/15 bg-white/5 text-slate-300'],
 };
 
 const TOOL_LABELS = {

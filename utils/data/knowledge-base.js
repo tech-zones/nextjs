@@ -115,6 +115,6 @@ export const knowledgeBase = [
     id: 'how-it-works',
     patterns: ['how do you work', 'how does this work', 'how does this chat work', 'how does this assistant work', 'what powers this', 'what model are you', 'which model are you', 'which llm', 'what llm', 'are you chatgpt', 'are you gpt', 'are you claude', 'which ai are you', 'what ai is this'],
     keywords: ['llm', 'chatgpt', 'gpt'],
-    answer: 'Common questions get instant pre-written answers. Other questions go to a live AI model that only knows his portfolio, limited per visitor per day. The site is also an MCP server that other AI assistants can connect to.',
+    answer: 'This assistant answers questions about his portfolio, using prepared answers and, when it is switched on, a live AI model. The site is also an MCP server that other AI assistants can connect to.',
   },
 ];

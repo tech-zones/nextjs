@@ -4,7 +4,7 @@ export const personalData = {
   designation: "AI & Software Engineering Lead",
   description: "My name is Ayas H.. Tech is a field in which I like to grow everyday",
   tagline: "I design and ship AI agents, MCP integrations and full-stack platforms.",
-  summary: "Tech expert with 10+ years of experience in full-stack development, SaaS platforms and applied AI. I turn complicated systems into scalable products people actually use.",
+  summary: "Tech expert with 11+ years of experience in full-stack development, SaaS platforms and applied AI. I turn complicated systems into scalable products people actually use.",
   email: 'ayas@techaisys.com',
   phone: '+971502508830',
   phone2: '+9647808135208',

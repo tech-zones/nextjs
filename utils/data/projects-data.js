@@ -13,20 +13,6 @@ export const projectsData = [
     },
 
     {
-       id: 2,
-       category: 'ai',
-       name: 'AI Agent - Quiz Generator (English Grammar)',
-       description: "An AI-powered quiz generator specifically designed for English grammar practice, creating customized quizzes with varying difficulty levels and detailed explanations for each question.",
-       tools: ['Python', 'Gemma LLM', 'FastAPI', 'React', 'Tailwind CSS', 'JWT'],
-    },
-    {
-        id: 3,
-        category: 'ai',
-        name: 'AI Powered Marketing App',
-        description: "The AI-powered app can create high-quality, engaging content for various platforms, including social media, blogs, and email newsletters.",
-        tools: ['PHP', 'JS', 'OpenAI API', 'SQL', 'AWS S3', 'EC2', 'Nginx'],
-    },
-    {
         id: 4,
         category: 'platform',
         name: 'Orderi',
@@ -82,8 +68,8 @@ export const projectsData = [
     {
         id: 10,
         category: 'platform',
-        name: 'Ticket System',
-        description: "A solution for creating requests and follow up for each request progression and other functionalities",
+        name: 'ERP',
+        description: 'A business management platform with a built-in ticket system for raising requests and following each one through to completion, plus other functions',
         tools: ["PHP","MySQL","JS","Bootstrap","AWS","Bash","Mail Service"],
       
     },

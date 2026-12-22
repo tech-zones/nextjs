@@ -1,7 +1,8 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { SUGGESTIONS } from '@/lib/suggestions';
-import { IoClose, IoSend, IoSparkles } from 'react-icons/io5';
+import { LIVE_PROMPT, SUGGESTIONS } from '@/lib/suggestions';
+import { IoClose, IoSend } from 'react-icons/io5';
+import { LuMessageCircle } from 'react-icons/lu';
 
 
 const SOURCE_BADGES = {
@@ -98,7 +99,7 @@ export default function Assistant() {
   const busyRef = useRef(false);
   messagesRef.current = messages;
 
-  const send = useCallback(async (text) => {
+  const send = useCallback(async (text, { forceLive = false } = {}) => {
     const content = text.trim();
     if (!content || busyRef.current) return;
     busyRef.current = true;
@@ -118,7 +119,7 @@ export default function Assistant() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ forceLive, messages: history.map(({ role, content }) => ({ role, content })) }),
       });
       if (!res.ok || !res.body) {
         const data = await res.json().catch(() => ({}));
@@ -191,9 +192,9 @@ export default function Assistant() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open AI assistant"
-          className="fixed bottom-5 right-5 z-50 grid h-14 w-14 animate-float place-items-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-xl shadow-violet-500/40 transition hover:scale-105"
+          className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-xl shadow-violet-500/40 transition hover:scale-105"
         >
-          <IoSparkles size={22} />
+          <LuMessageCircle aria-hidden size={24} />
         </button>
       )}
 
@@ -205,7 +206,7 @@ export default function Assistant() {
         >
           <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500"><IoSparkles size={15} /></span>
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500"><LuMessageCircle aria-hidden size={16} /></span>
               <div className="leading-tight">
                 <p className="text-sm font-semibold">Ask Ayas&apos; AI</p>
                 <p className="flex items-center gap-1.5 text-[11px] text-slate-400"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />{quota?.live ? `${quota.remaining} of ${quota.limit} live AI questions left today` : 'Answers from his real portfolio'}</p>
@@ -218,6 +219,12 @@ export default function Assistant() {
             {messages.length === 0 && (
               <div className="space-y-3">
                 <p className="text-sm text-slate-300">Hi! I can tell you about Ayas&apos; projects, skills and experience, or how to work with him. Try one:</p>
+                {quota?.live && quota.remaining > 0 && (
+                  <button type="button" onClick={() => send(LIVE_PROMPT, { forceLive: true })} className="w-full rounded-2xl border border-fuchsia-400/40 bg-fuchsia-400/10 px-4 py-3 text-left transition hover:bg-fuchsia-400/20">
+                    <span className="block text-sm font-medium text-white">{LIVE_PROMPT}</span>
+                    <span className="mt-1 block text-[11px] text-fuchsia-200">Written live by an AI model. Uses 1 of your {quota.limit} daily questions.</span>
+                  </button>
+                )}
                 <div className="flex flex-wrap gap-2">
                   {SUGGESTIONS.map((s) => (
                     <button key={s} type="button" onClick={() => send(s)} className="chip transition hover:border-violet-400/50 hover:bg-white/10">{s}</button>

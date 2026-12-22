@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { IoClose, IoMenu, IoSparkles } from 'react-icons/io5';
+import { IoClose, IoMenu } from 'react-icons/io5';
+import { LuMessageCircle } from 'react-icons/lu';
 import { openAssistant } from './assistant/open';
 
 const links = [
@@ -74,7 +75,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => openAssistant()} className="btn-primary !px-4 !py-2">
-            <IoSparkles aria-hidden size={14} />
+            <LuMessageCircle aria-hidden size={14} />
             <span>Ask AI</span>
             <kbd className="ml-1 hidden rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px] sm:inline">Ctrl K</kbd>
           </button>

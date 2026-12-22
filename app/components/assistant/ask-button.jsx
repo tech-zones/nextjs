@@ -1,11 +1,11 @@
 'use client';
-import { IoSparkles } from 'react-icons/io5';
+import { LuMessageCircle } from 'react-icons/lu';
 import { openAssistant } from './open';
 
 export default function AskButton({ prompt, className = 'btn-primary', children = 'Ask my AI' }) {
   return (
     <button type="button" onClick={() => openAssistant(prompt)} className={className}>
-      <IoSparkles aria-hidden size={16} />
+      <LuMessageCircle aria-hidden size={16} />
       {children}
     </button>
   );

@@ -120,7 +120,8 @@ export async function POST(request) {
     return lines([meta('instant'), { t: 'text', v: instantAnswer(question).text }, { t: 'done' }]);
   }
   // 1b) Knowledge base (greetings and main points): free, instant, no quota, no LLM.
-  const kb = matchKnowledge(question);
+  // The live chip skips the pre-written answers; limits and the cache still apply.
+  const kb = body.forceLive === true ? null : matchKnowledge(question);
   if (kb) {
     countAnswer('kb');
     await pace();

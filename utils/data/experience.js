@@ -2,13 +2,13 @@ export const experiences = [
   {
     id: 1,
     title: 'Tech Lead',
-    company: "HoloFair Technologies Ltd",
+    company: "HoloFair Technologies Ltd, Dubai",
     duration: "(Oct 2023 - Present)"
   },
   {
     id: 2,
     title: "Sr. Software Engineer",
-    company: "HoloFair Technologies Ltd",
+    company: "HoloFair Technologies Ltd, Dubai",
     duration: "(Feb 2023 - Sep 2023)"
   },
   {

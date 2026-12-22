@@ -19,7 +19,7 @@ const socials = [
 
 export default function HeroSection() {
   const stats = [
-    { value: '10+', label: 'Years experience' },
+    { value: '11+', label: 'Years experience' },
     { value: String(projects.length), label: 'Projects delivered' },
     { value: String(aiProjects.length), label: 'AI-powered products' },
   ];

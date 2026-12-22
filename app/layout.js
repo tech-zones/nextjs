@@ -19,7 +19,6 @@ export const metadata = {
   description:
     'Portfolio of Ayas Hussein: AI agents, MCP integrations, RAG and full-stack platforms. Ask the built-in AI assistant or connect your own agent over MCP.',
   openGraph: { title: 'Ayas Hussein | AI & Software Engineering Lead', type: 'website', url: siteUrl },
-  alternates: { types: { 'text/plain': '/llms.txt' } },
 };
 
 export const viewport = { themeColor: '#070914' };

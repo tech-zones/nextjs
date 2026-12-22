@@ -22,7 +22,7 @@ export const knowledgeBase = [
     id: 'about',
     patterns: ['who is ayas', 'who is ayas hussein', 'tell me about ayas', 'about ayas', 'who is he', 'about him', 'tell me about him', 'who is the owner'],
     keywords: ['ayas', 'hussein'],
-    answer: '{{name}} is {{designation}} based in {{location}}, with 10+ years in full-stack development, SaaS platforms and applied AI. He builds AI agents, RAG systems, MCP integrations and LLM-powered apps.',
+    answer: '{{name}} is {{designation}} based in {{location}}, with 11+ years in full-stack development, SaaS platforms and applied AI. He builds AI agents, RAG systems, MCP integrations and LLM-powered apps.',
   },
   {
     id: 'services',
@@ -82,7 +82,7 @@ export const knowledgeBase = [
     id: 'experience',
     patterns: ['how many years', 'how many years of experience', 'years of experience', 'how experienced', 'his experience', 'experience', 'career', 'work experience', 'work history', 'where has he worked', 'where does he work', 'current job', 'current role', 'what is his job'],
     keywords: ['experience', 'career', 'job', 'history', 'employer', 'company'],
-    answer: 'He has 10+ years of experience. Currently: {{currentRole}}. See the Experience section for the full timeline.',
+    answer: 'He has 11+ years of experience. Currently: {{currentRole}}. See the Experience section for the full timeline.',
   },
   {
     id: 'skills',

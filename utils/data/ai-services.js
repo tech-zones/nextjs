@@ -4,7 +4,7 @@ export const aiServices = [
     id: 'agents',
     title: 'AI Agents',
     description:
-      'Task-oriented agents that plan, call tools and APIs, and hand off to a person when needed. From customer-care bots to quiz generators.',
+      'Task-oriented agents that plan, call tools and APIs, and hand off to a person when needed. From customer-care bots to inventory assistants.',
     tags: ['LLM', 'Tool use', 'Memory'],
   },
   {

@@ -28,7 +28,6 @@ Edit `utils/data/knowledge-base.js`: greetings, thanks, contact, pricing, locati
 | AI assistant (streaming, tool use, Ctrl/Cmd+K) | `app/components/assistant/`, `app/api/chat/route.js` |
 | MCP server (read-only, Streamable HTTP) | `app/api/mcp/route.js` → `https://your-domain/api/mcp` |
 | Shared tools used by both | `lib/portfolio.js` |
-| `llms.txt` for AI crawlers/agents | `app/llms.txt/route.js` |
 | Design system (glass cards, aurora bg, scroll reveal) | `app/css/globals.scss`, `tailwind.config.js`, `app/components/ui/` |
 | Editable content | `utils/data/*` (personal-data, projects, ai-services, skills...) |
 

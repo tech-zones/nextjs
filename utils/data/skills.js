@@ -38,7 +38,7 @@ export const aiGroups = [
     skills: [
       'Python', 'PyTorch', 'TensorFlow', 'Hugging Face', 'OpenAI API', 'Claude API', 'Gemini API',
       'LangChain', 'LangGraph', 'LlamaIndex', 'Prompt Engineering', 'Tool / Function Calling',
-      'Structured Outputs', 'Fine-tuning (LoRA)', 'Multi-agent Systems', 'MCP', 'A2A Protocol',
+      'Structured Outputs', 'Fine-tuning (LoRA)', 'Multi-agent Systems', 'MCP', 'Agent Protocols',
     ],
   },
   {
@@ -60,10 +60,10 @@ export const aiGroups = [
 
 export const engineeringGroups = [
   { title: 'Frontend', skills: ['Javascript', 'Typescript', 'React', 'Vue', 'Next JS', 'Tailwind', 'HTML', 'CSS', 'Bootstrap', 'MaterialUI'] },
-  { title: 'Backend', skills: ['Node JS', 'Java', 'PHP', 'Strapi', 'Nginx'] },
+  { title: 'Backend', skills: ['Node JS', 'Go', 'Python', 'Typescript', 'PHP', 'Strapi', 'Nginx'] },
   { title: 'Mobile', skills: ['Flutter', 'Swift', 'Kotlin', 'Ionic'] },
-  { title: 'Data', skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase'] },
-  { title: 'Cloud & Tools', skills: ['AWS', 'GCP', 'Docker', 'Git', 'Figma'] },
+  { title: 'Data', skills: ['PostgreSQL', 'MySQL', 'SQL Server', 'Oracle', 'SQLite', 'MongoDB', 'Firebase'] },
+  { title: 'Cloud & Tools', skills: ['AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'CI/CD', 'Terraform', 'Jenkins', 'Grafana', 'Datadog', 'Git', 'Postman', 'Figma'] },
 ];
 
 export const skillGroups = [...aiGroups, ...engineeringGroups];

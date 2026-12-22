@@ -38,6 +38,24 @@ export const agents = [
     tags: ['LLM', 'Alerts', 'Runbooks', 'Tool use'],
   },
   {
+    id: 'call-notes',
+    icon: 'call',
+    title: 'Call Notes Agent',
+    projectName: 'AI Agent - Call Note Taking',
+    description:
+      'Takes notes during calls, then produces a summary with key decisions, action items and follow-ups.',
+    tags: ['LLM', 'Speech-to-text', 'Summaries'],
+  },
+  {
+    id: 'inventory',
+    icon: 'stock',
+    title: 'Inventory & Stock Agent',
+    projectName: 'AI Agent - Inventory & Stock',
+    description:
+      'Tracks stock levels, answers questions about inventory in plain language, flags low stock and suggests what to reorder.',
+    tags: ['LLM', 'Alerts', 'Tool use'],
+  },
+  {
     id: 'university-care',
     icon: 'school',
     title: 'University Care Agent',

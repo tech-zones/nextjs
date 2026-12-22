@@ -3,6 +3,8 @@ import { agents } from '@/utils/data/agents';
 import { aiServices } from '@/utils/data/ai-services';
 import {
   IoBarChartOutline,
+  IoCallOutline,
+  IoCubeOutline,
   IoChatbubblesOutline,
   IoCheckboxOutline,
   IoExtensionPuzzleOutline,
@@ -29,6 +31,8 @@ const agentIcons = {
   tasks: IoCheckboxOutline,
   incident: IoWarningOutline,
   school: IoSchoolOutline,
+  call: IoCallOutline,
+  stock: IoCubeOutline,
 };
 
 export default function AiSection() {

@@ -11,6 +11,7 @@ const links = [
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
   { href: '#education', label: 'Education' },
+  { href: '#publications', label: 'Research' },
   { href: '#blogs', label: 'Blog' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -63,7 +64,7 @@ export default function Navbar() {
             <li key={l.href}>
               <Link
                 href={`/${l.href}`}
-                className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
+                className={`rounded-full px-2.5 py-1.5 text-sm transition-colors ${
                   active === l.href ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >

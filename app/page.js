@@ -6,6 +6,7 @@ import Education from './components/homepage/education';
 import Experience from './components/homepage/experience';
 import HeroSection from './components/homepage/hero-section';
 import Projects from './components/homepage/projects';
+import Publications from './components/homepage/publications';
 import Skills from './components/homepage/skills';
 
 // A failing dev.to request must never take the whole homepage down.
@@ -30,6 +31,7 @@ export default async function Home() {
       <Experience />
       <Skills />
       <Education />
+      <Publications />
       <Blog blogs={blogs} />
       <ContactSection />
     </>
